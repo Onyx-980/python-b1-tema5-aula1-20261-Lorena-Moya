@@ -71,25 +71,35 @@ Exemple:
 from abc import ABC, abstractmethod
 
 # Corret and overwrite class Animal here 
+# Definim la classe abstracta Animal amb un mètode abstracte make_sound
+#per saber el so que fa l'animal
 class Animal(ABC):
-    pass
-
+    @abstractmethod
+    def make_sound(self):
+        pass
+              
 # Corret and overwrite class Dog(Animal) here
-class Dog():
-    pass
-
+# retorna el so que fa el gos
+class Dog(Animal):
+    def make_sound(self):
+        return "Woof"
 
 # Corret and overwrite class class Cat(Animal) here
-class Cat():
-    pass
+# retorna el so que fa el gat
+class Cat(Animal):
+    def make_sound(self):
+        return "Meow"
 
 # Corret and overwrite class Duck(Animal) here
-class Duck():
-    pass
+#retorna el so que fa l ànec
+class Duck(Animal):
+    def make_sound(self):
+        return "Quack"
 
-# Create a list of animals here
-animals = []
-# Print animals sounds
+# Creem una llista d'animals amb un gos, un gat i un ànec
+animals = [Dog(), Cat(), Duck()]
+# Imprimim el so que fa cada animal cridant al mètode make_sound
 for animal in animals:
-    # Write your code here
-    pass
+    # print(f'{animal.make_sound()}')
+    
+  
